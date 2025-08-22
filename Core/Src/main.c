@@ -25,7 +25,10 @@
 /* USER CODE BEGIN Includes */
 #include "oled.h"
 #include "bmp.h"
-#include "button_handler.h"
+#include "page_stack.h"
+#include "home_page.h"
+#include "transition_page.h"
+#include "menu_page.h"
 
 /* USER CODE END Includes */
 
@@ -96,6 +99,8 @@ int main(void)
 	OLED_Clear();
 	unsigned char t = ' ';
 	OLED_ShowString(0, 6, "Hello", 16);
+	
+	Button_InitHandlers();
 
   /* USER CODE END 2 */
 
@@ -105,6 +110,8 @@ int main(void)
 	HAL_Delay(1000);
 HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);
 	HAL_Delay(1000);
+	
+	NavigateToPage(homePage);
   while (1)
   {
 		
@@ -163,7 +170,7 @@ void SystemClock_Config(void)
 
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 {
-	OLED_ShowString(0, 6, "GdBye", 16);
+	//OLED_ShowString(0, 6, "GdBye", 16);
     Button_EXTI_Handler(GPIO_Pin);
 }
 
