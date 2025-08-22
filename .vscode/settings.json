@@ -3,6 +3,10 @@
         "button_handler.h": "c",
         "page_stack.h": "c",
         "main.h": "c",
-        "bmp.h": "c"
+        "bmp.h": "c",
+        "transition_page.h": "c",
+        "visual_effects.h": "c",
+        "home_page.h": "c",
+        "timer_effect.h": "c"
     }
 }

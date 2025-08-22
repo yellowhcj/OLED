@@ -259,3 +259,15 @@ void OLED_Init(void)
     OLED_WR_Byte(0xAF,OLED_CMD);//--turn on oled panel
 }  
 
+
+void DrawInvertedText(uint8_t x, uint8_t y, const char* text, uint8_t size)
+{
+    // SSD1306通常有设置反色模式的命令
+    OLED_WR_Byte(0xA7, OLED_CMD); // 反色显示命令
+    
+    // 绘制文本
+    OLED_ShowString(x, y, text, size);
+    
+    // 恢复正常显示
+    OLED_WR_Byte(0xA6, OLED_CMD); // 正常显示命令
+}

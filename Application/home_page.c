@@ -11,24 +11,12 @@ void Home_SET_Handler(void)
 
 void Home_RIGHT_Handler(void)
 {
-    // 其他按钮无效，只显示提示
-    OLED_Clear();
-    OLED_ShowString(0, 0, "Home Page", 16);
-    OLED_ShowString(0, 2, "Press SET to", 16);
-    OLED_ShowString(0, 4, "continue", 16);
-    HAL_Delay(1000);
-    RefreshCurrentPage();
+    // 直接忽略，不显示提示
 }
 
 void Home_DOWN_Handler(void)
 {
-    // 其他按钮无效，只显示提示
-    OLED_Clear();
-    OLED_ShowString(0, 0, "Home Page", 16);
-    OLED_ShowString(0, 2, "Press SET to", 16);
-    OLED_ShowString(0, 4, "continue", 16);
-    HAL_Delay(1000);
-    RefreshCurrentPage();
+    // 直接忽略，不显示提示
 }
 
 void Home_OnEnter(void)
@@ -36,6 +24,8 @@ void Home_OnEnter(void)
     OLED_Clear();
     OLED_ShowString(30, 2, "WELCOME", 16);
     OLED_ShowString(20, 4, "Press SET", 16);
+    // 添加更明确的提示
+    OLED_ShowString(10, 6, "SET:Enter Menu", 12);
 }
 
 void Home_OnExit(void)
