@@ -7,14 +7,14 @@
 // 按钮处理函数类型
 typedef void (*ButtonHandlerFunc)(void);
 
-// 页面信息结构体（包含按钮处理函数和其他页面信息）
+// 页面信息结构体（增强版）
 typedef struct {
     ButtonHandlerFunc setHandler;
     ButtonHandlerFunc rightHandler;
     ButtonHandlerFunc downHandler;
-    char pageName[16];          // 页面名称
-    void (*onEnter)(void);      // 页面进入时的回调
-    void (*onExit)(void);       // 页面退出时的回调
+    char pageName[16];
+    void (*onEnter)(void);
+    void (*onExit)(void);
 } PageInfo;
 
 // 栈结构体

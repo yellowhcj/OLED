@@ -1,45 +1,63 @@
-
 #ifndef __OLED_H
-#define __OLED_H			 
+#define __OLED_H
 
-#include "stdlib.h"	  
-#include "main.h"	  
+#include <stdint.h>
+#include "OLED_Data.h"
+
+/*参数宏定义*********************/
+
+/*FontSize参数取值*/
+/*此参数值不仅用于判断，而且用于计算横向字符偏移，默认值为字体像素宽度*/
+#define OLED_8X16				8
+#define OLED_6X8				6
+
+/*IsFilled参数数值*/
+#define OLED_UNFILLED			0
+#define OLED_FILLED				1
+
+/*********************参数宏定义*/
 
 
-#define OLED_MODE 0
-#define SIZE 8
-#define XLevelL		0x00
-#define XLevelH		0x10
-#define Max_Column	128
-#define Max_Row		64
-#define	Brightness	0xFF 
-#define X_WIDTH 	128
-#define Y_WIDTH 	64	    						  
-//-----------------OLED IIC端口定义----------------  					   
+/*函数声明*********************/
 
-#define OLED_CMD  0	//写命令
-#define OLED_DATA 1	//写数据
-
-//OLED控制用函数
-void OLED_WR_Byte(unsigned char dat,unsigned char cmd);  
-void OLED_Display_On(void);
-void OLED_Display_Off(void);	   							   		    
+/*初始化函数*/
 void OLED_Init(void);
+
+/*更新函数*/
+void OLED_Update(void);
+void OLED_UpdateArea(int16_t X, int16_t Y, uint8_t Width, uint8_t Height);
+
+/*显存控制函数*/
 void OLED_Clear(void);
-void OLED_DrawPoint(uint8_t x,uint8_t y,uint8_t t);
-void OLED_Fill(uint8_t x1,uint8_t y1,uint8_t x2,uint8_t y2,uint8_t dot);
-void OLED_ShowChar(uint8_t x,uint8_t y,uint8_t chr,uint8_t Char_Size);
-void OLED_ShowNum(uint8_t x,uint8_t y,uint32_t num,uint8_t len,uint8_t size);
-void OLED_ShowString(uint8_t x,uint8_t y, const char *p,uint8_t Char_Size);	 
-void OLED_Set_Pos(unsigned char x, unsigned char y);
-void OLED_ShowCHinese(uint8_t x,uint8_t y,uint8_t no);
-void OLED_DrawBMP(unsigned char x0, unsigned char y0,unsigned char x1, unsigned char y1,unsigned char BMP[]);
-void Delay_50ms(unsigned int Del_50ms);
-void Delay_1ms(unsigned int Del_1ms);
-void fill_picture(unsigned char fill_Data);
+void OLED_ClearArea(int16_t X, int16_t Y, uint8_t Width, uint8_t Height);
+void OLED_Reverse(void);
+void OLED_ReverseArea(int16_t X, int16_t Y, uint8_t Width, uint8_t Height);
 
-void Write_IIC_Command(unsigned char i2c_cmd);
-void Write_IIC_Data(unsigned char i2c_data);
+/*显示函数*/
+void OLED_ShowChar(int16_t X, int16_t Y, char Char, uint8_t FontSize);
+void OLED_ShowString(int16_t X, int16_t Y, const char *String, uint8_t FontSize);
+void OLED_ShowNum(int16_t X, int16_t Y, uint32_t Number, uint8_t Length, uint8_t FontSize);
+void OLED_ShowSignedNum(int16_t X, int16_t Y, int32_t Number, uint8_t Length, uint8_t FontSize);
+void OLED_ShowHexNum(int16_t X, int16_t Y, uint32_t Number, uint8_t Length, uint8_t FontSize);
+void OLED_ShowBinNum(int16_t X, int16_t Y, uint32_t Number, uint8_t Length, uint8_t FontSize);
+void OLED_ShowFloatNum(int16_t X, int16_t Y, double Number, uint8_t IntLength, uint8_t FraLength, uint8_t FontSize);
+void OLED_ShowImage(int16_t X, int16_t Y, uint8_t Width, uint8_t Height, const uint8_t *Image);
+void OLED_Printf(int16_t X, int16_t Y, uint8_t FontSize, char *format, ...);
 
-#endif   
+/*绘图函数*/
+void OLED_DrawPoint(int16_t X, int16_t Y);
+uint8_t OLED_GetPoint(int16_t X, int16_t Y);
+void OLED_DrawLine(int16_t X0, int16_t Y0, int16_t X1, int16_t Y1);
+void OLED_DrawRectangle(int16_t X, int16_t Y, uint8_t Width, uint8_t Height, uint8_t IsFilled);
+void OLED_DrawTriangle(int16_t X0, int16_t Y0, int16_t X1, int16_t Y1, int16_t X2, int16_t Y2, uint8_t IsFilled);
+void OLED_DrawCircle(int16_t X, int16_t Y, uint8_t Radius, uint8_t IsFilled);
+void OLED_DrawEllipse(int16_t X, int16_t Y, uint8_t A, uint8_t B, uint8_t IsFilled);
+void OLED_DrawArc(int16_t X, int16_t Y, uint8_t Radius, int16_t StartAngle, int16_t EndAngle, uint8_t IsFilled);
 
+/*********************函数声明*/
+
+#endif
+
+
+/*****************江协科技|版权所有****************/
+/*****************jiangxiekeji.com*****************/

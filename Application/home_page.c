@@ -6,6 +6,7 @@
 void Home_SET_Handler(void)
 {
     // 只有SET按钮有效，进入过渡页面
+    SetTransitionMessage("进入设置菜单？");
     NavigateToPage(transitionPage);
 }
 
@@ -22,10 +23,11 @@ void Home_DOWN_Handler(void)
 void Home_OnEnter(void)
 {
     OLED_Clear();
-    OLED_ShowString(30, 2, "WELCOME", 16);
-    OLED_ShowString(20, 4, "Press SET", 16);
+    OLED_ShowString(30, 2, "WELCOME", OLED_8X16);
+    OLED_ShowString(20, 4, "Press SET", OLED_8X16);
     // 添加更明确的提示
-    OLED_ShowString(10, 6, "SET:Enter Menu", 12);
+    OLED_ShowString(10, 6, "SET:Enter Menu", OLED_8X16);
+    OLED_Update();
 }
 
 void Home_OnExit(void)

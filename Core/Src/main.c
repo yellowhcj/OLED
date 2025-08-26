@@ -98,9 +98,13 @@ int main(void)
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
 	OLED_Init();
+	OLED_Update();
 	OLED_Clear();
+	OLED_Update();
 	unsigned char t = ' ';
-	OLED_ShowString(0, 6, "Hello", 16);
+	OLED_ShowString(30, 25, "崇峻科技", OLED_8X16);
+	//OLED_Reverse();
+	OLED_Update();
 	HAL_TIM_Base_Start_IT(&htim2);
 	
 	Button_InitHandlers();
