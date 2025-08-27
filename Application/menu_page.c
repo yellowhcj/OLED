@@ -2,8 +2,13 @@
 #include "oled.h"
 #include "page_stack.h"
 #include "home_page.h"
+#include "value_setting_page.h"  // 添加这行
+#include "decimal_setting_page.h" // 添加这行
+#include "data_manager.h"         // 添加这行
+#include "pages.h"
+#include "operation_types.h"
 
-#define MENU_ITEMS_COUNT 6
+#define MENU_ITEMS_COUNT 7
 
 static const char* menuItems[MENU_ITEMS_COUNT] = {
     "高位报警",
@@ -11,6 +16,7 @@ static const char* menuItems[MENU_ITEMS_COUNT] = {
     "小数点位",
     "标定上限",
     "标定下限",
+    "恢复出厂设置",
     "返回主页"
 };
 
@@ -62,16 +68,39 @@ void DisplayMenu(void)
 void Menu_SET_Handler(void)
 {
     if (currentSelection == MENU_ITEMS_COUNT - 1) {
+        // 返回主页
         while (Stack_Size() > 1) {
             Stack_Pop();
         }
         NavigateToPage(homePage);
     } else {
-        OLED_Clear();
-        OLED_ShowString(0, 0, "Selected:", OLED_8X16);
-        OLED_ShowString(0, 2, menuItems[currentSelection], OLED_8X16);
-        HAL_Delay(800);
-        DisplayMenu();
+        // 根据选择进入不同的设置页面
+        switch (currentSelection) {
+            case 0: // 高位报警
+                ValueSetting_SetDataType(DATA_HIGH_ALARM);
+                NavigateToPage(valueSettingPage);
+                break;
+            case 1: // 低位报警
+                ValueSetting_SetDataType(DATA_LOW_ALARM);
+                NavigateToPage(valueSettingPage);
+                break;
+            case 2: // 小数点位
+                NavigateToPage(decimalSettingPage);
+                break;
+            case 3: // 标定上限
+                ValueSetting_SetDataType(DATA_CALIB_HIGH);
+                NavigateToPage(valueSettingPage);
+                break;
+            case 4: // 标定下限
+                ValueSetting_SetDataType(DATA_CALIB_LOW);
+                NavigateToPage(valueSettingPage);
+                break;
+            case 5: // 恢复出厂设置
+                SetTransitionOperation(OP_FACTORY_RESET, (OperationData){0});
+                SetTransitionMessage("恢复出厂设置???");
+                NavigateToPage(transitionPage);
+                break;
+        }
     }
 }
 

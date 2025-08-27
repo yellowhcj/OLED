@@ -30,6 +30,8 @@
 #include "home_page.h"
 #include "transition_page.h"
 #include "menu_page.h"
+#include "pages.h"
+#include "data_manager.h"
 
 /* USER CODE END Includes */
 
@@ -106,6 +108,7 @@ int main(void)
 	//OLED_Reverse();
 	OLED_Update();
 	HAL_TIM_Base_Start_IT(&htim2);
+	DataManager_Init();
 	
 	Button_InitHandlers();
 
@@ -119,14 +122,27 @@ HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);
 	HAL_Delay(1000);
 	
 	NavigateToPage(homePage);
+	
+	//测试：恢复出厂设置
+	//DataManager_FactoryReset();
   while (1)
   {
 		
-	HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_RESET);
-  HAL_Delay(500);
-		//HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
-	HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);
-  HAL_Delay(500);
+    uint32_t currentTime = HAL_GetTick();
+    
+    // 主页数值微小扰动（直接修改寄存器）
+    static uint32_t lastPerturbTime = 0;
+    if (currentTime - lastPerturbTime >= 100) {
+        lastPerturbTime = currentTime;
+        
+        // 对主显示值添加微小扰动（±1在最后一位）
+        uint8_t* digits = g_Digits[DATA_MAIN_DISPLAY];
+        static int8_t perturbation = 1;
+        
+        digits[3] = (digits[3] + perturbation + 10) % 10;
+        perturbation = -perturbation; // 下次反向扰动
+		}
+    HAL_Delay(10);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

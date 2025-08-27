@@ -2,6 +2,7 @@
 #include "oled.h"
 #include "page_stack.h"
 #include "transition_page.h"
+#include "data_manager.h"
 
 void Home_SET_Handler(void)
 {
@@ -23,10 +24,16 @@ void Home_DOWN_Handler(void)
 void Home_OnEnter(void)
 {
     OLED_Clear();
-    OLED_ShowString(30, 2, "WELCOME", OLED_8X16);
-    OLED_ShowString(20, 4, "Press SET", OLED_8X16);
-    // 添加更明确的提示
-    OLED_ShowString(10, 6, "SET:Enter Menu", OLED_8X16);
+    
+    // 获取格式化后的显示字符串
+    char displayStr[20];
+    DataManager_GetDisplayString(DATA_MAIN_DISPLAY, displayStr, sizeof(displayStr));
+    
+    // 居中显示
+    uint8_t xPos = (128 - strlen(displayStr) * 8) / 2;
+    OLED_ShowString(xPos, 20, displayStr, OLED_8X16);
+    
+    
     OLED_Update();
 }
 

@@ -13,6 +13,18 @@
         "stm32f1xx_hal.h": "c",
         "math.h": "c",
         "gpio.h": "c",
-        "menu_page.h": "c"
+        "menu_page.h": "c",
+        "stdio.h": "c",
+        "compare": "c",
+        "limits": "c",
+        "new": "c",
+        "value_setting_page.h": "c",
+        "decimal_setting_page.h": "c",
+        "data_manager.h": "c",
+        "i2c.h": "c",
+        "stdint.h": "c",
+        "type_traits": "c",
+        "pages.h": "c",
+        "operation_types.h": "c"
     }
 }

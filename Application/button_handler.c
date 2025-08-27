@@ -1,5 +1,7 @@
 #include "button_handler.h"
 #include "page_stack.h"
+#include "timer_effect.h"
+
 
 // 初始化处理函数
 void Button_InitHandlers(void)
@@ -15,6 +17,9 @@ void Button_EXTI_Handler(uint16_t GPIO_Pin)
     static uint32_t lastReleaseTime[3] = {0, 0, 0}; // 每个按钮的最后释放时间
     static uint8_t buttonStates[3] = {1, 1, 1}; // 默认释放状态（上拉）
     uint32_t currentTime = HAL_GetTick();
+    
+    // 只更新活动时间，不重置其他计数器
+    lastActivityTime = currentTime;
     
     // 读取当前按钮实际状态
     uint8_t currentState;

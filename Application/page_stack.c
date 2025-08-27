@@ -60,6 +60,9 @@ void Stack_Init(void)
 int Stack_Push(PageInfo page)
 {
     if (Stack_IsFull()) {
+        //调试
+        //OLED_ShowString(0, 0, "Stack Full", OLED_8X16);
+        //OLED_Update();
         return 0; // 栈满，压入失败
     }
     
@@ -96,9 +99,9 @@ PageInfo Stack_Pop(void)
     pageStack.top--;
     
     // 调用新栈顶页面的进入回调（如果有）
-    if (!Stack_IsEmpty() && pageStack.pages[pageStack.top].onEnter != NULL) {
-        pageStack.pages[pageStack.top].onEnter();
-    }
+    // if (!Stack_IsEmpty() && pageStack.pages[pageStack.top].onEnter != NULL) {
+    //     pageStack.pages[pageStack.top].onEnter();
+    // }
     
     return poppedPage;
 }
@@ -110,6 +113,15 @@ PageInfo Stack_Top(void)
         return defaultPage;
     }
     return pageStack.pages[pageStack.top];
+}
+
+// 获取栈顶第二个页面
+PageInfo Stack_Second(void)
+{
+    if (Stack_Size() < 2) {
+        return defaultPage;
+    }
+    return pageStack.pages[pageStack.top - 1];
 }
 
 // 检查栈是否为空
@@ -142,6 +154,7 @@ void GoBack(void)
     if (Stack_Size() > 1) { // 至少有一个页面在栈中时才返回
         Stack_Pop();
     }
+    Stack_Top().onEnter();
 }
 
 // 刷新当前页面

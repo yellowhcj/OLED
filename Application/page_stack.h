@@ -32,6 +32,7 @@ void Stack_Init(void);
 int Stack_Push(PageInfo page);
 PageInfo Stack_Pop(void);
 PageInfo Stack_Top(void);
+PageInfo Stack_Second(void);
 int Stack_IsEmpty(void);
 int Stack_IsFull(void);
 int Stack_Size(void);
